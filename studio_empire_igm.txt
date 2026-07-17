@@ -5,7 +5,7 @@ by:Santiago Monroy
 desc:Start as a freelance camera operator and grow into an international film and broadcast studio.
 created:17/07/2026
 updated:17/07/2026
-version:0.1
+version:0.1.1
 
 Settings
  building cost increase:115%
@@ -169,7 +169,7 @@ Achievements
  desc:Open your first permanent studio.
  req:1 smallStudio
 
- *majorProductionCompany
+ *majorProdCompany
  name:Major production company
  desc:Earn £1,000,000 in total.
  req:1000000 money:earned
