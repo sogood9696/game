@@ -1,0 +1,180 @@
+Let's make a game!
+
+name:Studio Empire
+by:Santiago Monroy
+desc:Start as a freelance camera operator and grow into an international film and broadcast studio.
+created:17/07/2026
+updated:17/07/2026
+version:0.1
+
+Settings
+ building cost increase:115%
+ building cost refund:50%
+ background:#11151b
+ text color:#f1f5f9
+
+Buttons
+
+ *bookShoot
+ name:Book a small shoot
+ desc:Take a freelance job and earn cash.<//><b>Effect:</b><.>Earn £10 per click.
+ on click:yield 10 money
+ unlocked
+
+Resources
+
+ *money
+ name:Cash
+ desc:Money available to invest in equipment, staff and studio facilities.
+ start with:0
+ shown
+ show earned
+
+Buildings
+
+ *freelancer|freelancers
+ name:Freelance operator|Freelance operators
+ desc:A camera operator taking small jobs.<//><b>Effect:</b><.>Earns £0.5 per second.
+ cost:50 money
+ on tick:yield 0.5 money
+ unlocked
+
+ *cameraPackage|cameraPackages
+ name:Camera package|Camera packages
+ desc:A professional camera, lenses and accessories available for hire.<//><b>Effect:</b><.>Earns £2.5 per second.
+ cost:250 money
+ on tick:yield 2.5 money
+ req:200 money:earned
+
+ *editingSuite|editingSuites
+ name:Editing suite|Editing suites
+ desc:A workstation for editing, grading and delivery.<//><b>Effect:</b><.>Earns £12 per second.
+ cost:1500 money
+ on tick:yield 12 money
+ req:1000 money:earned
+
+ *smallStudio|smallStudios
+ name:Small studio|Small studios
+ desc:A permanent shooting space for interviews, commercials and music videos.<//><b>Effect:</b><.>Earns £60 per second.
+ cost:10000 money
+ on tick:yield 60 money
+ req:7500 money:earned
+
+ *productionVan|productionVans
+ name:Production van|Production vans
+ desc:A mobile production package carrying cameras, lighting and sound.<//><b>Effect:</b><.>Earns £350 per second.
+ cost:75000 money
+ on tick:yield 350 money
+ req:50000 money:earned
+
+ *soundStage|soundStages
+ name:Sound stage|Sound stages
+ desc:A large controlled stage for major productions.<//><b>Effect:</b><.>Earns £2,500 per second.
+ cost:500000 money
+ on tick:yield 2500 money
+ req:350000 money:earned
+
+ *broadcastStudio|broadcastStudios
+ name:Broadcast studio|Broadcast studios
+ desc:A multi-camera live production facility.<//><b>Effect:</b><.>Earns £30,000 per second.
+ cost:5000000 money
+ on tick:yield 30000 money
+ req:3500000 money:earned
+
+ *studioNetwork|studioNetworks
+ name:International studio network|International studio networks
+ desc:A global group of studios producing films, television and live events.<//><b>Effect:</b><.>Earns £750,000 per second.
+ cost:100000000 money
+ on tick:yield 750000 money
+ req:75000000 money:earned
+
+Upgrades
+
+ *TEMPLATE
+ on earn:hide this
+
+ *professionalQuote
+ name:Professional quote template
+ desc:Clearer quotes help you close better jobs.<//><b>Effect:</b><.>Adds £15 to every manual shoot.
+ cost:100 money
+ passive:increase money yield of bookShoot by 15
+ req:50 money:earned
+
+ *repeatClients
+ name:Repeat clients
+ desc:Good service brings customers back.<//><b>Effect:</b><.>Manual shoot income is doubled.
+ cost:750 money
+ passive:multiply money yield of bookShoot by 2
+ req:400 money:earned
+
+ *betterLenses
+ name:Premium lens sets
+ desc:Higher-end lenses increase the value of every camera package.<//><b>Effect:</b><.>Camera package income is doubled.
+ cost:2500 money
+ passive:multiply yield of cameraPackage by 2
+ req:10 cameraPackages
+
+ *fastStorage
+ name:High-speed shared storage
+ desc:Editors spend less time waiting and more time delivering.<//><b>Effect:</b><.>Editing suite income is doubled.
+ cost:12000 money
+ passive:multiply yield of editingSuite by 2
+ req:10 editingSuites
+
+ *agencyContracts
+ name:Agency contracts
+ desc:Long-term agreements keep the stages busy.<//><b>Effect:</b><.>Small studio income is doubled.
+ cost:75000 money
+ passive:multiply yield of smallStudio by 2
+ req:10 smallStudios
+
+ *fleetMaintenance
+ name:In-house fleet maintenance
+ desc:Reliable vehicles reduce downtime between productions.<//><b>Effect:</b><.>Production van income is doubled.
+ cost:500000 money
+ passive:multiply yield of productionVan by 2
+ req:10 productionVans
+
+ *virtualProduction
+ name:Virtual production stage
+ desc:LED walls and real-time environments attract premium productions.<//><b>Effect:</b><.>Sound stage income is tripled.
+ cost:5000000 money
+ passive:multiply yield of soundStage by 3
+ req:10 soundStages
+
+ *globalDistribution
+ name:Global distribution deals
+ desc:Your productions can now reach audiences worldwide.<//><b>Effect:</b><.>Broadcast studio income is tripled.
+ cost:50000000 money
+ passive:multiply yield of broadcastStudio by 3
+ req:10 broadcastStudios
+
+Achievements
+
+ *TEMPLATE
+ on click:anim glow
+
+ *firstBooking
+ name:First booking
+ desc:Earn your first £100.
+ req:100 money:earned
+
+ *cameraDepartment
+ name:Camera department
+ desc:Own 10 camera packages.
+ req:10 cameraPackages
+
+ *studioOwner
+ name:Studio owner
+ desc:Open your first permanent studio.
+ req:1 smallStudio
+
+ *majorProductionCompany
+ name:Major production company
+ desc:Earn £1,000,000 in total.
+ req:1000000 money:earned
+
+ *mediaEmpire
+ name:Media empire
+ desc:Build an international studio network.
+ req:1 studioNetwork
